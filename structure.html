@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Record Structure - Book Records</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">Book Records</a></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="book.html">Book Details</a>
+      <a href="categories.html">Categories &amp; Years</a>
+      <a href="author.html">Authors</a>
+      <a href="structure.html">Record Structure</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Structure of a Book Record</h2>
+    <p>Every book record has 8 fields. In XML format, one book looks like this:</p>
+
+<pre>&lt;book id="BK001"&gt;
+  &lt;title&gt;Pride and Prejudice&lt;/title&gt;
+  &lt;author&gt;Jane Austen&lt;/author&gt;
+  &lt;publisher&gt;T. Egerton&lt;/publisher&gt;
+  &lt;year&gt;1813&lt;/year&gt;
+  &lt;category&gt;Fiction&lt;/category&gt;
+  &lt;language&gt;English&lt;/language&gt;
+  &lt;description&gt;A classic novel ...&lt;/description&gt;
+&lt;/book&gt;</pre>
+
+    <table>
+      <tr><th>Field</th><th>Example</th><th>Meaning</th></tr>
+      <tr><td>id</td><td>BK001</td><td>Unique number of the book</td></tr>
+      <tr><td>title</td><td>Pride and Prejudice</td><td>Name of the book</td></tr>
+      <tr><td>author</td><td>Jane Austen</td><td>Writer of the book</td></tr>
+      <tr><td>publisher</td><td>T. Egerton</td><td>Company that published it</td></tr>
+      <tr><td>year</td><td>1813</td><td>Year it was published</td></tr>
+      <tr><td>category</td><td>Fiction</td><td>Type of book</td></tr>
+      <tr><td>language</td><td>English</td><td>Language of the book</td></tr>
+      <tr><td>description</td><td>A classic novel ...</td><td>Short summary</td></tr>
+    </table>
+
+    <h2>Rules for Valid Book Information</h2>
+    <ol>
+      <li>Every book must have an <b>id</b>, and no two books can have the same id.</li>
+      <li>The <b>id</b> should start with "BK" (for example BK007).</li>
+      <li><b>Title</b> and <b>author</b> cannot be empty.</li>
+      <li><b>Year</b> must be a number between 1000 and the current year.</li>
+      <li><b>Category</b> must be one of: Fiction, Mystery, Science, History, Biography, Self-help.</li>
+    </ol>
+
+    <h2>Automatic Validation Check</h2>
+    <p>The page checks every record in the collection against the rules above:</p>
+    <p class="count-box" id="validationResult"></p>
+    <ul id="validationProblems"></ul>
+
+    <p><a href="index.html">&larr; Back to Home</a></p>
+  </main>
+
+  <footer>
+    Note: This catalogue is a sample collection made for learning.
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    var problems = validateBooks();
+    var box = document.getElementById("validationResult");
+    if (problems.length == 0) {
+      box.innerHTML = "All " + books.length + " records follow the rules.";
+    } else {
+      box.innerHTML = problems.length + " problem(s) found:";
+      for (var i = 0; i < problems.length; i++) {
+        document.getElementById("validationProblems").innerHTML += "<li>" + problems[i] + "</li>";
+      }
+    }
+  </script>
+</body>
+</html>

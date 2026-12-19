@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Book Records</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">Book Records</a></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="book.html">Book Details</a>
+      <a href="categories.html">Categories &amp; Years</a>
+      <a href="author.html">Authors</a>
+      <a href="structure.html">Record Structure</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Welcome to the Book Collection</h2>
+    <p>This website shows a small sample collection of books.
+       You can see all books, open one book's details, and
+       browse books by category, year or author.</p>
+
+    <p class="count-box">Total books in collection: <b id="total"></b></p>
+
+    <h2>Pages</h2>
+    <ul>
+      <li><a href="catalogue.html">Catalogue</a> - table of all books</li>
+      <li><a href="book.html">Book Details</a> - choose one book and see its full record</li>
+      <li><a href="categories.html">Categories &amp; Years</a> - books by category and by year</li>
+      <li><a href="author.html">Authors</a> - books by a selected author</li>
+      <li><a href="structure.html">Record Structure</a> - how a book record is made and its rules</li>
+    </ul>
+  </main>
+
+  <footer>
+    Note: This catalogue is a sample collection made for learning.
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    // books.length = how many books are in the list
+    document.getElementById("total").innerHTML = books.length;
+  </script>
+</body>
+</html>

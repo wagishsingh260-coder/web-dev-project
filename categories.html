@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories and Years - Book Records</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">Book Records</a></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="book.html">Book Details</a>
+      <a href="categories.html">Categories &amp; Years</a>
+      <a href="author.html">Authors</a>
+      <a href="structure.html">Record Structure</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Part 1: books by category -->
+    <h2>Books by Category</h2>
+    <label>Select a category: </label>
+    <select id="categorySelect" onchange="showCategory()">
+      <option>Fiction</option>
+      <option>Mystery</option>
+      <option>Science</option>
+      <option>History</option>
+      <option>Biography</option>
+      <option>Self-help</option>
+    </select>
+    <ul id="categoryList"></ul>
+
+    <!-- Part 2: books by year -->
+    <h2>Books by Publication Year</h2>
+    <label>Type a year: </label>
+    <input type="number" id="yearInput" value="1865">
+    <button onclick="showYear()">Show Books</button>
+    <ul id="yearList"></ul>
+
+    <p><a href="index.html">← Back to Home</a></p>
+  </main>
+
+  <footer>
+    Note: This catalogue is a sample collection made for learning.
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    // Show all books of the selected category
+    function showCategory() {
+      var chosen = document.getElementById("categorySelect").value;
+      var list = document.getElementById("categoryList");
+      list.innerHTML = ""; // clear old results
+
+      for (var i = 0; i < books.length; i++) {
+        if (books[i].category == chosen) {
+          list.innerHTML += "<li><a href='book.html?id=" + books[i].id + "'>" +
+                            books[i].title + "</a> - " + books[i].author + "</li>";
+        }
+      }
+    }
+
+    // Show all books published in the typed year
+    function showYear() {
+      var chosen = document.getElementById("yearInput").value;
+      var list = document.getElementById("yearList");
+      list.innerHTML = "";
+      var found = 0; // counts how many books we found
+
+      for (var i = 0; i < books.length; i++) {
+        if (books[i].year == chosen) {
+          list.innerHTML += "<li><a href='book.html?id=" + books[i].id + "'>" +
+                            books[i].title + "</a> - " + books[i].author + "</li>";
+          found = found + 1;
+        }
+      }
+
+      if (found == 0) {
+        list.innerHTML = "<li>No books found for " + chosen + ".</li>";
+      }
+    }
+
+    // Run both once when the page opens
+    showCategory();
+    showYear();
+  </script>
+</body>
+</html>

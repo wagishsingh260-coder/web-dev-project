@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books by Author - Book Records</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">Book Records</a></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="book.html">Book Details</a>
+      <a href="categories.html">Categories &amp; Years</a>
+      <a href="author.html">Authors</a>
+      <a href="structure.html">Record Structure</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Books by Author</h2>
+    <label>Select an author: </label>
+    <select id="authorSelect" onchange="showAuthor()"></select>
+
+    <ul id="authorList"></ul>
+
+    <p><a href="index.html">← Back to Home</a></p>
+  </main>
+
+  <footer>
+    Note: This catalogue is a sample collection made for learning.
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    // Build the author menu from the data, so every author in data.js is listed
+    var authorSelect = document.getElementById("authorSelect");
+    var added = {};
+    for (var i = 0; i < books.length; i++) {
+      if (!added[books[i].author]) {
+        added[books[i].author] = true;
+        var opt = document.createElement("option");
+        opt.textContent = books[i].author;
+        authorSelect.appendChild(opt);
+      }
+    }
+
+    function showAuthor() {
+      var chosen = document.getElementById("authorSelect").value;
+      var list = document.getElementById("authorList");
+      list.innerHTML = ""; // clear old results
+
+      // Check every book; if the author matches, add it to the list
+      for (var i = 0; i < books.length; i++) {
+        if (books[i].author == chosen) {
+          list.innerHTML += "<li><a href='book.html?id=" + books[i].id + "'>" +
+                            books[i].title + "</a> (" + books[i].year + ")</li>";
+        }
+      }
+    }
+
+    showAuthor(); // run once when the page opens
+  </script>
+</body>
+</html>

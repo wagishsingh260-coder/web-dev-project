@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Details - Book Records</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">Book Records</a></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="book.html">Book Details</a>
+      <a href="categories.html">Categories &amp; Years</a>
+      <a href="author.html">Authors</a>
+      <a href="structure.html">Record Structure</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Book Details</h2>
+
+    <!-- Choose a book from the dropdown -->
+    <label>Select a book: </label>
+    <select id="bookSelect" onchange="showBook()"></select>
+
+    <!-- The selected book's record will appear here -->
+    <h3 id="bookTitle"></h3>
+    <div class="record">
+      <span class="label">Book ID:</span>   <span id="bId"></span>
+      <span class="label">Title:</span>     <span id="bTitle"></span>
+      <span class="label">Author:</span>    <span id="bAuthor"></span>
+      <span class="label">Publisher:</span> <span id="bPublisher"></span>
+      <span class="label">Year:</span>      <span id="bYear"></span>
+      <span class="label">Category:</span>  <span id="bCategory"></span>
+      <span class="label">Language:</span>  <span id="bLanguage"></span>
+    </div>
+
+    <div class="description">
+      <span class="label">Description:</span><br>
+      <span id="bDescription"></span>
+    </div>
+
+    <p><a href="catalogue.html">← Back to Catalogue</a> | <a href="index.html">Home</a></p>
+  </main>
+
+  <footer>
+    Note: This catalogue is a sample collection made for learning.
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    var select = document.getElementById("bookSelect");
+
+    // Step 1: put every book in the dropdown
+    for (var i = 0; i < books.length; i++) {
+      select.innerHTML += "<option value='" + i + "'>" + books[i].title + "</option>";
+    }
+    // Note: the option value is the book's position (0, 1, 2 ...) in the list
+
+    // Step 2: if we came from the catalogue (book.html?id=BK003),
+    // select that book in the dropdown
+    var idFromLink = new URLSearchParams(window.location.search).get("id");
+    for (var i = 0; i < books.length; i++) {
+      if (books[i].id == idFromLink) {
+        select.value = i;
+      }
+    }
+
+    // Step 3: show the details of the selected book
+    function showBook() {
+      var book = books[select.value];
+
+      document.getElementById("bookTitle").innerHTML    = book.title;
+      document.getElementById("bId").innerHTML          = book.id;
+      document.getElementById("bTitle").innerHTML       = book.title;
+      document.getElementById("bAuthor").innerHTML      = book.author;
+      document.getElementById("bPublisher").innerHTML   = book.publisher;
+      document.getElementById("bYear").innerHTML        = book.year;
+      document.getElementById("bCategory").innerHTML    = book.category;
+      document.getElementById("bLanguage").innerHTML    = book.language;
+      document.getElementById("bDescription").innerHTML = book.description;
+    }
+
+    showBook(); // show a book when the page first opens
+  </script>
+</body>
+</html>
